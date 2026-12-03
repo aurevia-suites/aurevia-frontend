@@ -2,7 +2,8 @@ import axios from 'axios';
 import { useAuth } from '../store/auth';
 import { config as appConfig } from '../config';
 
-const api = axios.create({ baseURL: `${appConfig.apiUrl.replace(/\/api\/?$/, '')}/api`, withCredentials: true });
+const apiRoot = (appConfig.apiUrl || 'http://localhost:5000').replace(/\/+$/, '').replace(/\/api$/i, '');
+const api = axios.create({ baseURL: `${apiRoot}/api`, withCredentials: true });
 
 api.interceptors.request.use((cfg) => { const t = useAuth.getState().accessToken; if (t) cfg.headers.Authorization = `Bearer ${t}`; return cfg; });
 
@@ -48,9 +49,7 @@ export const downloadFile = async (url, filename = 'document.pdf') => {
 export const getFullUrl = (url) => {
   if (!url) return '';
   if (url.startsWith('http')) return url;
-  const baseUrl = appConfig.apiUrl || 'http://localhost:5000';
-  const cleanBase = baseUrl.replace(/\/api\/?$/, '');
-  return `${cleanBase}${url.startsWith('/') ? '' : '/'}${url}`;
+  return `${apiRoot}${url.startsWith('/') ? '' : '/'}${url}`;
 };
 
 export const openDocUrl = (url) => {

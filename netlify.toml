@@ -4,7 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "20"
-  VITE_API_URL = "https://aurevia-backend-ww61.onrender.com/"
+  VITE_API_URL = "https://aurevia-backend-ww61.onrender.com"
 
 # Redirect rules for Single Page Application (SPA) routing
 [[redirects]]
